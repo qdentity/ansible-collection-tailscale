@@ -144,8 +144,11 @@
     - not tailscale_up_skip
     - state_file is changed or not tailscale_is_online
   notify: Confirm Tailscale is Connected
-  async: "{{ (tailscale_up_timeout | trim | int) + 10 }}"
-  poll: 5
+  # Async disabled due to incompatibility with tailscale network modifications
+  # The tailscale up command modifies network interfaces which can cause
+  # ansible's async_wrapper to lose connection or fail to detect completion
+  # async: "{{ (tailscale_up_timeout | trim | int) + 10 }}"
+  # poll: 5
 
 - name: Install | Report non-sensitive stdout from "tailscale up"  # noqa: no-handler
   ansible.builtin.debug:
